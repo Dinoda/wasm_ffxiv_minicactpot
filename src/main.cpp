@@ -1,5 +1,5 @@
-
 #include <iostream>
+#include <emscripten/emscripten.h>
 
 #include "system.hpp"
 #include "debug.hpp"
@@ -24,23 +24,21 @@ int main() {
 
 	return 0;
 }
-	/*
-	int **init = new int[3][3]{
 
-		{1, 0, 0},
-		{0, 5, 0},
-		{7, 0, 9}
-	};
-	*/
+#ifdef __cplusplus
+#define EXTERN extern "C"
+#else
+#define EXTERN
+#endif
 
-
-	//const int *missings = get_missing_digits(grid);
-
-	/*
-	for (int i = 0;i < 5;i++) {
-		cout << " " << missings[i];
+EXTERN EMSCRIPTEN_KEEPALIVE void myFunction(int *arg, int length, int *result) {
+	printf("myFunction Called\n");
+	printf("Length: %d\n", length);
+	for (int i = 0; i < length;i++) {
+		printf("Received: [%d] %d\n", i, arg[i]);
 	}
-	*
-	struct Result result = calculate_result(grid);
 
-	*/
+	result[0] = 6969;
+	result[1] = 1342;
+	result[2] = 42069;
+}
